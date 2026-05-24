@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Área do cliente</p>
+    <h1>Agendar corte</h1>
+    <p>Escolha o barbeiro, confira os dias de atendimento, selecione horário e serviços.</p>
+</section>
+<section class="section">
+    <form class="booking-grid" method="post">
+        <div class="form-card flat">
+            <h2>1. Barbeiro</h2>
+            <label>Profissional
+                <select name="barber_id" id="barberSelect" required>
+                    <option value="">Selecione</option>
+                    {% for barber in barbers %}
+                        <option value="{{ barber.id }}">{{ barber.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="schedule-box" id="scheduleBox">Selecione um barbeiro para ver a agenda.</div>
+        </div>
+        <div class="form-card flat">
+            <h2>2. Dia e horário</h2>
+            <label>Data<input type="date" name="appointment_date" required></label>
+            <label>Horário<input type="time" name="appointment_time" required></label>
+        </div>
+        <div class="form-card flat">
+            <h2>3. Serviços</h2>
+            <div class="check-list">
+                {% for service in services %}
+                    <label>
+                        <input type="checkbox" name="service_ids" value="{{ service.id }}">
+                        <span>{{ service.name }} - R$ {{ "%.2f"|format(service.price) }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            <button class="btn primary" type="submit">Confirmar agendamento</button>
+        </div>
+    </form>
+</section>
+<script>
+window.schedules = {{ schedules|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

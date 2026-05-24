@@ -1,0 +1,46 @@
+{% extends "barber/base.html" %}
+{% block panel %}
+<section class="panel-title">
+    <p class="eyebrow">Barbeiro</p>
+    <h1>Olá, {{ barber.name }}</h1>
+</section>
+<div class="metric-grid">
+    <article><span>Agendamentos hoje</span><strong>{{ appointments|length }}</strong></article>
+    <article><span>Cortes pendentes</span><strong>{{ appointments|selectattr('status', 'equalto', 'pendente')|list|length }}</strong></article>
+    <article><span>Valor total hoje</span><strong>R$ {{ "%.2f"|format(total) }}</strong></article>
+    <article><span>Minha porcentagem</span><strong>{{ barber.commission_percent }}%</strong></article>
+</div>
+<section class="panel-section">
+    <h2>Meus agendamentos do dia</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Hora</th><th>Cliente</th><th>Serviços</th><th>Total</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody>
+                {% for item in appointments %}
+                    <tr>
+                        <td>{{ item.appointment_time }}</td>
+                        <td>{{ item.client_name }}</td>
+                        <td>{{ item.services }}</td>
+                        <td>R$ {{ "%.2f"|format(item.total) }}</td>
+                        <td>{{ item.status }}</td>
+                        <td>
+                            <form class="row-actions" method="post" action="{{ url_for('update_appointment_status', appointment_id=item.id) }}">
+                                <select name="payment_method">
+                                    <option value="">Pagamento</option>
+                                    <option>Dinheiro</option>
+                                    <option>Pix</option>
+                                    <option>Cartão</option>
+                                </select>
+                                <button class="btn small" name="status" value="concluido" type="submit">Corte concluído</button>
+                                <button class="btn danger small" name="status" value="nao_compareceu" type="submit">Não compareceu</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6">Nenhum agendamento para hoje.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

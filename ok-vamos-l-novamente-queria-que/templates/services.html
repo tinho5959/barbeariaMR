@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Tabela pública</p>
+    <h1>Serviços e valores</h1>
+    <p>Você pode consultar tudo sem criar conta. A conta só é necessária para agendar.</p>
+</section>
+<section class="section">
+    <div class="pricing-grid">
+        {% for service in services %}
+            <article class="price-card">
+                <h2>{{ service.name }}</h2>
+                <p>{{ service.description }}</p>
+                <strong>R$ {{ "%.2f"|format(service.price) }}</strong>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

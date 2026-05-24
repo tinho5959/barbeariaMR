@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title">
+    <p class="eyebrow">Admin</p>
+    <h1>Dashboard</h1>
+</section>
+<div class="metric-grid">
+    <article><span>Cortes do dia</span><strong>{{ stats.cuts }}</strong></article>
+    <article><span>Faturamento</span><strong>R$ {{ "%.2f"|format(stats.revenue) }}</strong></article>
+    <article><span>Comissões</span><strong>R$ {{ "%.2f"|format(commissions.total) }}</strong></article>
+    <article><span>Lucro estimado</span><strong>R$ {{ "%.2f"|format(stats.revenue - commissions.total) }}</strong></article>
+</div>
+<section class="panel-section">
+    <div class="section-head">
+        <h2>Últimos 30 dias</h2>
+        <a class="btn ghost small" href="{{ url_for('admin_report') }}">Baixar PDF</a>
+    </div>
+    <div class="chart">
+        {% for day in history %}
+            <div class="bar" style="height: {{ 20 + day.revenue }}px" title="{{ day.day }} - R$ {{ day.revenue }}">
+                <span>{{ day.cuts }}</span>
+            </div>
+        {% else %}
+            <p>Nenhum corte concluído ainda.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

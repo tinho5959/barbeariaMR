@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title"><p class="eyebrow">Admin</p><h1>Clientes</h1></section>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Cortes concluídos</th><th>Pendentes</th></tr></thead>
+        <tbody>
+            {% for client in clients %}
+                <tr><td>{{ client.name }}</td><td>{{ client.email }}</td><td>{{ client.phone }}</td><td>{{ client.completed or 0 }}</td><td>{{ client.pending or 0 }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

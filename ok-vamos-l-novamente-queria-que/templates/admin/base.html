@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - {{ brand }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="panel-body">
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('admin_dashboard') }}"><span>MR.</span> Admin</a>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_services') }}">Serviços</a>
+        <a href="{{ url_for('admin_barbers') }}">Barbeiros</a>
+        <a href="{{ url_for('create_barber') }}">Criar conta</a>
+        <a href="{{ url_for('admin_clients') }}">Clientes</a>
+        <a href="{{ url_for('admin_appointments') }}">Agendamentos</a>
+        <a href="{{ url_for('admin_email') }}">Email</a>
+        <a href="{{ url_for('index') }}">Site</a>
+        <a href="{{ url_for('logout') }}">Sair</a>
+    </aside>
+    <main class="panel-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block panel %}{% endblock %}
+    </main>
+</body>
+</html>

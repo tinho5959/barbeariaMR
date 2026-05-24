@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Profissionais</p>
+    <h1>Barbeiros da MR. Barberia</h1>
+    <p>Veja quem atende na casa e os dias cadastrados para cada profissional.</p>
+</section>
+<section class="section">
+    <div class="cards">
+        {% for barber in barbers %}
+            <article class="barber-card tall">
+                <img src="{{ barber.photo_url or 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80' }}" alt="{{ barber.name }}">
+                <div>
+                    <h2>{{ barber.name }}</h2>
+                    <p>{{ barber.email }}</p>
+                    <p>{{ barber.completed_cuts }} cortes concluídos</p>
+                    <div class="chips">
+                        {% for schedule in schedules if schedule.barber_id == barber.id %}
+                            <span>{{ schedule.weekday }} {{ schedule.start_time }}-{{ schedule.end_time }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

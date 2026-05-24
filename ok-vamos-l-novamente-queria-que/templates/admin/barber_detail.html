@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title"><p class="eyebrow">Barbeiro</p><h1>{{ barber.name }}</h1></section>
+<div class="detail-grid">
+    <article class="info-panel">
+        <img class="profile" src="{{ barber.photo_url }}" alt="{{ barber.name }}">
+        <p><strong>CPF:</strong> {{ barber.cpf }}</p>
+        <p><strong>RG:</strong> {{ barber.rg }}</p>
+        <p><strong>Endereço:</strong> {{ barber.address }}</p>
+        <p><strong>Nascimento:</strong> {{ barber.birth_date }} ({{ barber.age }} anos)</p>
+        <p><strong>Email:</strong> {{ barber.email }}</p>
+        <p><strong>Porcentagem:</strong> {{ barber.commission_percent }}%</p>
+        <p><strong>Cortes concluídos:</strong> {{ barber.completed_cuts }}</p>
+        <form method="post" action="{{ url_for('delete_barber', barber_id=barber.id) }}">
+            <button class="btn danger" type="submit">Excluir barbeiro</button>
+        </form>
+    </article>
+    <article class="info-panel">
+        <h2>Agenda de hoje</h2>
+        {% for item in agenda %}
+            <p>{{ item.appointment_time }} - {{ item.client_name }} - {{ item.services }} - {{ item.status }}</p>
+        {% else %}
+            <p>Sem agendamentos hoje.</p>
+        {% endfor %}
+        <h2>Dias cadastrados</h2>
+        <div class="chips">
+            {% for schedule in schedules %}
+                <span>{{ schedule.weekday }} {{ schedule.start_time }}-{{ schedule.end_time }}</span>
+            {% endfor %}
+        </div>
+    </article>
+</div>
+{% endblock %}

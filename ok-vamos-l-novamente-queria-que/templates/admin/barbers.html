@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title"><p class="eyebrow">Admin</p><h1>Barbeiros</h1></section>
+<div class="cards">
+    {% for barber in barbers %}
+        <article class="barber-card">
+            <img src="{{ barber.photo_url }}" alt="{{ barber.name }}">
+            <div>
+                <h2>{{ barber.name }}</h2>
+                <p>{{ barber.email }}</p>
+                <p>{{ barber.completed_cuts }} cortes concluídos</p>
+                <div class="row-actions">
+                    <a class="btn small" href="{{ url_for('admin_barber_detail', barber_id=barber.id) }}">Abrir</a>
+                    <form method="post" action="{{ url_for('delete_barber', barber_id=barber.id) }}">
+                        <button class="btn danger small" type="submit">Excluir</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+</div>
+{% endblock %}

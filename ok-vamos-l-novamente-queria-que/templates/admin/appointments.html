@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title"><p class="eyebrow">Admin</p><h1>Agendamentos</h1></section>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Barbeiro</th><th>Serviços</th><th>Status</th></tr></thead>
+        <tbody>
+            {% for item in appointments %}
+                <tr><td>{{ item.appointment_date }}</td><td>{{ item.appointment_time }}</td><td>{{ item.client_name }}</td><td>{{ item.barber_name }}</td><td>{{ item.services }}</td><td>{{ item.status }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

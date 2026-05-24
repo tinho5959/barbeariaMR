@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ brand }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span>MR.</span> Barberia
+        </a>
+        <nav>
+            <a href="{{ url_for('services_page') }}">Serviços</a>
+            <a href="{{ url_for('barbers_page') }}">Barbeiros</a>
+            <a href="{{ url_for('booking') }}">Agendamentos</a>
+            {% if current_user %}
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Painel admin</a>
+                {% elif current_user.role == 'barber' %}
+                    <a href="{{ url_for('barber_dashboard') }}">Painel barbeiro</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <strong>{{ brand }}</strong>
+        <span>{{ tagline }}</span>
+        <span>Rua Deputado Lemos Plinio Lemos, 81 - João Pessoa/PB</span>
+        <a href="https://wa.me/5583998076723">WhatsApp: (83) 99807-6723</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">João Pessoa / PB</p>
+        <h1>MR. Barberia</h1>
+        <p class="tagline">{{ tagline }}</p>
+        <p class="lead">Cortes alinhados, atendimento pontual e uma experiência feita para quem valoriza presença e acabamento.</p>
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('booking') }}">Agendar horário</a>
+            <a class="btn ghost" href="{{ url_for('services_page') }}">Ver serviços</a>
+        </div>
+    </div>
+</section>
+
+<section class="section two-columns">
+    <div>
+        <p class="eyebrow">Serviços</p>
+        <h2>Cortes, barba e acabamento</h2>
+    </div>
+    <div class="service-list">
+        {% for service in services[:4] %}
+            <article class="service-row">
+                <div>
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+                <strong>R$ {{ "%.2f"|format(service.price) }}</strong>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Equipe</p>
+            <h2>Barbeiros disponíveis</h2>
+        </div>
+        <a class="text-link" href="{{ url_for('barbers_page') }}">Ver todos</a>
+    </div>
+    <div class="cards">
+        {% for barber in barbers %}
+            <article class="barber-card">
+                <img src="{{ barber.photo_url or 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80' }}" alt="{{ barber.name }}">
+                <div>
+                    <h3>{{ barber.name }}</h3>
+                    <p>{{ barber.completed_cuts }} cortes concluídos</p>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

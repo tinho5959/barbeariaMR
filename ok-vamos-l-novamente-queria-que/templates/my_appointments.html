@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Cliente</p>
+    <h1>Meus agendamentos</h1>
+</section>
+<section class="section table-wrap">
+    <table>
+        <thead><tr><th>Data</th><th>Hora</th><th>Barbeiro</th><th>Serviços</th><th>Status</th></tr></thead>
+        <tbody>
+            {% for item in appointments %}
+                <tr><td>{{ item.appointment_date }}</td><td>{{ item.appointment_time }}</td><td>{{ item.barber_name }}</td><td>{{ item.services }}</td><td>{{ item.status }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

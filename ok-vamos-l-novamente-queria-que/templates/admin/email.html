@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block panel %}
+<section class="panel-title"><p class="eyebrow">Admin</p><h1>Email da barbearia</h1></section>
+<form class="form-card wide-card" method="post">
+    <label>Email remetente<input type="email" name="sender_email" value="{{ settings.sender_email if settings else '' }}" required></label>
+    <label>Servidor SMTP<input name="smtp_host" value="{{ settings.smtp_host if settings else '' }}" placeholder="smtp.gmail.com"></label>
+    <label>Porta SMTP<input type="number" name="smtp_port" value="{{ settings.smtp_port if settings else 587 }}"></label>
+    <label>Usuário SMTP<input name="smtp_user" value="{{ settings.smtp_user if settings else '' }}"></label>
+    <label>Senha SMTP<input type="password" name="smtp_password" value="{{ settings.smtp_password if settings else '' }}"></label>
+    <button class="btn primary" type="submit">Salvar email</button>
+</form>
+<form class="form-card wide-card" method="post">
+    <p class="eyebrow">Teste SMTP</p>
+    <h2>Enviar email de teste</h2>
+    <input type="hidden" name="action" value="test">
+    <label>Email para teste<input type="email" name="test_email" value="{{ settings.sender_email if settings else '' }}" required></label>
+    <button class="btn" type="submit">Enviar teste</button>
+</form>
+{% endblock %}
